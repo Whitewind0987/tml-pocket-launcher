@@ -1656,36 +1656,12 @@ public partial class MobileMenuSystem : MobileSystem
 		}
 		Rectangle cancel = PropertyAt(panel, 8, 405, 130, 34);
 		DrawEditorFooterButton(sb, cancel, "Back", T("Back"));
-		if (Hit(cancel)) { selectedRadialSlot = -1; touchEditorView = pickerReturnView; }
-	}
-
-	private bool CapturePhysicalKeyboardBinding()
-	{
-		if (!captureKeyboardBinding) return false;
-		Keys[] pressed = Main.keyState.GetPressedKeys();
-		if (captureKeyboardWaitForRelease) {
-			if (pressed.Length == 0) captureKeyboardWaitForRelease = false;
-			return false;
-		}
-
-		Keys[] justPressed = pressed.Where(key => !Main.oldKeyState.IsKeyDown(key)).ToArray();
-		if (justPressed.Length == 0) return false;
-
-		static bool IsModifier(Keys key) => key is Keys.LeftControl or Keys.RightControl
-			or Keys.LeftShift or Keys.RightShift or Keys.LeftAlt or Keys.RightAlt
-			or Keys.LeftWindows or Keys.RightWindows;
-
-		Keys selected = justPressed.FirstOrDefault(key => !IsModifier(key));
-		if (selected == Keys.None) selected = justPressed[0];
-		if (selected == Keys.Escape) {
+		if (Hit(cancel)) {
+			MobileKeyboardBindings.CancelCapture();
 			captureKeyboardBinding = false;
-			return false;
+			selectedRadialSlot = -1;
+			touchEditorView = pickerReturnView;
 		}
-
-		string keyName = MobileKeyboardBindings.Validate(selected.ToString());
-		if (keyName.Length == 0) return false;
-		SetCustomBinding(MobileControlAction.KeyboardKey, keyName);
-		return true;
 	}
 
 	private void DrawBindingCategory(SpriteBatch sb, Rectangle panel, BindingCategory category, string labelKey)
