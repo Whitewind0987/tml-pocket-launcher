@@ -1515,8 +1515,9 @@ public partial class MobileMenuSystem : MobileSystem
 
 	private void OpenBindingPicker(int radialSlot)
 	{
+		MobileKeyboardBindings.CancelCapture();
+		captureKeyboardBinding = false;
 		selectedRadialSlot = radialSlot;
-		captureKeyboardBinding = captureKeyboardWaitForRelease = false;
 		bindingCategory = BindingCategory.Basic;
 		bindingPage = 0;
 		if (SelectedCustomControl() is { } selected) {
