@@ -622,6 +622,9 @@ UI: {
 	Background: Background
 	BasicActions: Basic actions
 	FullKeyboard: Full keyboard
+	CaptureKeyboardKey: Click here, then press a key on your physical keyboard
+	PressKeyboardKey: Press a key now (Esc cancels)
+	ReleaseKeyboardKey: Release the currently held key first
 	Bestiary: Bestiary
 	BlockSwap: Block swap
 	Blocks: Blocks
