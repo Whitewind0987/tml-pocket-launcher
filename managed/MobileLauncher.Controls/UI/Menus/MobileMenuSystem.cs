@@ -1555,7 +1555,7 @@ public partial class MobileMenuSystem : MobileSystem
 			selected.TextureName = MobileJoystickLayout.GetDefaultTexture(action);
 		}
 		RecordCustomEdit();
-		captureKeyboardBinding = captureKeyboardWaitForRelease = false;
+		captureKeyboardBinding = false;
 		selectedRadialSlot = -1;
 		touchEditorView = TouchEditorView.Edit;
 	}
