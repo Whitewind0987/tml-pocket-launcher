@@ -1,0 +1,95 @@
+name: Android APK
+
+on:
+  push:
+    branches:
+      - main
+      - "fix/**"
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build arm64-v8a debug APK
+    runs-on: windows-latest
+    timeout-minutes: 90
+
+    steps:
+      - name: Check out source and pinned submodules
+        uses: actions/checkout@v7
+        with:
+          submodules: recursive
+          lfs: true
+
+      - name: Set up .NET SDK
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.101
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: gradle
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v4
+        with:
+          packages: |-
+            platform-tools
+            platforms;android-37
+            ndk;30.0.14904198
+            cmake;3.22.1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: ui/launcher/package-lock.json
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Prepare tModLoader compile references
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $archive = Join-Path $env:RUNNER_TEMP 'tModLoader.zip'
+          $extract = Join-Path $env:RUNNER_TEMP 'tModLoader-reference'
+          $url = 'https://github.com/tModLoader/tModLoader/releases/download/v2026.09.3.1/tModLoader.zip'
+          Invoke-WebRequest -Uri $url -OutFile $archive
+          Expand-Archive -LiteralPath $archive -DestinationPath $extract -Force
+          $target = Get-ChildItem -LiteralPath $extract -Filter 'tMLMod.targets' -File -Recurse | Select-Object -First 1
+          if (-not $target) { throw 'Official tModLoader release archive did not contain tMLMod.targets.' }
+          .\scripts\build\prepare-game-references.ps1 -TmlRoot $target.Directory.FullName
+
+      - name: Install UI dependencies
+        shell: pwsh
+        working-directory: ui/launcher
+        run: npm ci
+
+      - name: Verify sources and build APK
+        shell: pwsh
+        run: .\scripts\checks\verify.ps1 -Android -Assemble
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v7
+        with:
+          name: tml-pocket-launcher-arm64-debug
+          path: android/app/build/outputs/apk/debug/app-arm64-v8a-debug.apk
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
