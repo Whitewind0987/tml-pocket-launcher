@@ -58,7 +58,7 @@ public partial class MobileMenuSystem : MobileSystem
 	private int selectedRadialSlot = -1;
 	private BindingCategory bindingCategory;
 	private int bindingPage;
-	private bool captureKeyboardBinding, captureKeyboardWaitForRelease;
+	private bool captureKeyboardBinding;
 	private const int BindingsPerPage = 24;
 	private string selectedControlId;
 	private bool editorDragging, editorSizing, editorGestureChanged;
