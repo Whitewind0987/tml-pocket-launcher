@@ -1670,7 +1670,8 @@ public partial class MobileMenuSystem : MobileSystem
 		DrawEditorSurface(sb, tab, category == bindingCategory);
 		Label(sb, T(labelKey), tab, .66f, true);
 		if (Hit(tab) && category != bindingCategory) {
-			captureKeyboardBinding = captureKeyboardWaitForRelease = false;
+			MobileKeyboardBindings.CancelCapture();
+			captureKeyboardBinding = false;
 			bindingCategory = category;
 			bindingPage = 0;
 		}
