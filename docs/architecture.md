@@ -8,7 +8,7 @@ tML Pocket Launcher installs precompiled game packages and hosts them on Android
 android/                         Android Gradle project
   app/src/main/java/
     app/com/tmlpocket/
-      feature/launcher/          Offline WebView host, restricted bridge and operation state
+      feature/launcher/          Offline WebView host, bridge, mobile Terraria adapters and backups
       feature/installation/      ZIP validation, transactional installation
       feature/files/             Restricted external file browser, export and image decoding
       feature/releases/          Official release metadata and downloads
@@ -57,7 +57,7 @@ React/Animate UI interface as offline assets, hosted by the launcher WebView.
 The normal browser mode keeps its sample catalog/workflows for design testing.
 External pages cannot access the origin-scoped native bridge.
 
-`feature/launcher` coordinates `feature/installation` and `feature/releases`. These two features use JVM file and network APIs and do not depend on Activities, JNI, or each other. `feature/game` invokes `core/runtime`, which reads verified installation state, prepares launcher/runtime files, and enters the native host. The native host starts `MobileLauncher.Host`; `MobileLauncher.Bootstrap` loads the imported game and applies Android adapters.
+`feature/launcher` coordinates `feature/installation` and `feature/releases`. These two features use JVM file and network APIs and do not depend on Activities, JNI, or each other. Android-dependent Terraria PE package inspection/conversion, game-art rendering and save-backup filesystem adapters stay in `feature/launcher`. `feature/game` invokes `core/runtime`, which reads verified installation state, prepares launcher/runtime files, and enters the native host. The native host starts `MobileLauncher.Host`; `MobileLauncher.Bootstrap` loads the imported game and applies Android adapters.
 
 UI classes render state and forward actions. Controllers own background operation lifetime. Archive parsing, HTTP, manifest validation, and filesystem transactions belong outside UI classes. Introduce an interface only when there are multiple implementations or a useful testing boundary.
 

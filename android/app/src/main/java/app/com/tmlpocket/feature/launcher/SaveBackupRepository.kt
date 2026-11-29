@@ -1,4 +1,4 @@
-package app.com.tmlpocket.feature.installation
+package app.com.tmlpocket.feature.launcher
 
 import android.system.ErrnoException
 import android.system.Os

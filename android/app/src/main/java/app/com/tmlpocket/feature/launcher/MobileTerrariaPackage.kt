@@ -1,4 +1,8 @@
-package app.com.tmlpocket.feature.installation
+package app.com.tmlpocket.feature.launcher
+
+import app.com.tmlpocket.feature.installation.GamePackageInstaller
+import app.com.tmlpocket.feature.installation.InstalledGame
+import app.com.tmlpocket.feature.installation.TerrariaSource
 
 import android.content.Context
 import android.content.pm.PackageInfo

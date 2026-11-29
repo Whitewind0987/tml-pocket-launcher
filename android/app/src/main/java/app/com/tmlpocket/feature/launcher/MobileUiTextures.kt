@@ -1,4 +1,4 @@
-package app.com.tmlpocket.feature.installation
+package app.com.tmlpocket.feature.launcher
 
 import android.graphics.Bitmap
 import android.graphics.Canvas

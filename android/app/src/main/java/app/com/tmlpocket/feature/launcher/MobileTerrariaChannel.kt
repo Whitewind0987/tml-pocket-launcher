@@ -1,4 +1,4 @@
-package app.com.tmlpocket.feature.installation
+package app.com.tmlpocket.feature.launcher
 
 import android.content.pm.PackageManager
 
