@@ -79,6 +79,8 @@ public class SDLSurface extends SurfaceView implements SurfaceHolder.Callback,
         setOnApplyWindowInsetsListener(this);
         setOnKeyListener(this);
         setOnTouchListener(this);
+        setOnGenericMotionListener(SDLActivity.getMotionListener());
+        setOnCapturedPointerListener((view, event) -> onCapturedPointerEvent(event));
         enableSensor(Sensor.TYPE_ACCELEROMETER, true);
     }
 
