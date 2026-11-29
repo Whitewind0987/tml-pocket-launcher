@@ -59,6 +59,7 @@ public class SDLSurface extends SurfaceView implements SurfaceHolder.Callback,
         mSensorManager = (SensorManager)context.getSystemService(Context.SENSOR_SERVICE);
 
         setOnGenericMotionListener(SDLActivity.getMotionListener());
+        setOnCapturedPointerListener((view, event) -> onCapturedPointerEvent(event));
 
         // Some arbitrary defaults to avoid a potential division by zero
         mWidth = 1.0f;
