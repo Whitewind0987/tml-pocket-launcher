@@ -1588,17 +1588,19 @@ public partial class MobileMenuSystem : MobileSystem
 		if (keyboardCategory) {
 			Rectangle capture = PropertyAt(panel, 8, 82, 574, 34);
 			DrawEditorSurface(sb, capture, captureKeyboardBinding);
-			string captureLabel = captureKeyboardWaitForRelease ? T("ReleaseKeyboardKey")
-				: captureKeyboardBinding ? T("PressKeyboardKey") : T("CaptureKeyboardKey");
+			string captureLabel = captureKeyboardBinding ? T("PressKeyboardKey") : T("CaptureKeyboardKey");
 			Label(sb, captureLabel, capture, .64f, true);
 			if (Hit(capture)) {
 				captureKeyboardBinding = true;
-				captureKeyboardWaitForRelease = Main.keyState.GetPressedKeys().Length > 0;
+				MobileKeyboardBindings.BeginCapture(key => {
+					captureKeyboardBinding = false;
+					if (key != Keys.Escape) SetCustomBinding(MobileControlAction.KeyboardKey, key.ToString());
+				});
 			}
-			if (CapturePhysicalKeyboardBinding()) return;
 		}
-		else {
-			captureKeyboardBinding = captureKeyboardWaitForRelease = false;
+		else if (captureKeyboardBinding) {
+			MobileKeyboardBindings.CancelCapture();
+			captureKeyboardBinding = false;
 		}
 		int total = bindingCategory == BindingCategory.Basic ? BindingActions.Length : keys.Length;
 		int pages = Math.Max(1, (total + pageSize - 1) / pageSize);
