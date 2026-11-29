@@ -694,6 +694,18 @@ class SDLGenericMotionListener_API14 implements View.OnGenericMotionListener {
                         consumed = true;
                         break;
 
+                    case MotionEvent.ACTION_BUTTON_PRESS:
+                    case MotionEvent.ACTION_BUTTON_RELEASE: {
+                        x = getEventX(event, i);
+                        y = getEventY(event, i);
+                        int mouseAction = (action == MotionEvent.ACTION_BUTTON_PRESS)
+                            ? MotionEvent.ACTION_DOWN : MotionEvent.ACTION_UP;
+
+                        SDLActivity.onNativeMouse(event.getButtonState(), mouseAction, x, y, checkRelativeEvent(event));
+                        consumed = true;
+                        break;
+                    }
+
                     default:
                         break;
                 }
