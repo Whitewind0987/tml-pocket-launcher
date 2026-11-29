@@ -622,6 +622,9 @@ UI: {
 	Background: 背景
 	BasicActions: 基础操作
 	FullKeyboard: 全键盘
+	CaptureKeyboardKey: 点击此处，然后按下实体键盘上的按键
+	PressKeyboardKey: 请按下键盘按键（Esc 取消）
+	ReleaseKeyboardKey: 请先松开当前按键
 	Bestiary: 图鉴
 	BlockSwap: 物块替换
 	Blocks: 物块
