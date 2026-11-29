@@ -1573,7 +1573,16 @@ public partial class MobileMenuSystem : MobileSystem
 			(int)(590 * layout.Scale), (int)(450 * layout.Scale));
 		sb.Draw(TextureAssets.MagicPixel.Value, new Rectangle(0, 0, width, height), Color.Black * .28f);
 		DrawEditorPanel(sb, panel);
-		Label(sb, T("ChooseAction"), PropertyAt(panel, 8, 4, 574, 38), .82f, true, display: true);
+		Label(sb, T("ChooseAction"), PropertyAt(panel, 8, 4, 410, 38), .82f, true, display: true);
+		Rectangle nativeBindings = PropertyAt(panel, 426, 5, 156, 36);
+		DrawEditorSurface(sb, nativeBindings, EditorPressed(nativeBindings));
+		Label(sb, T("NativeGameKeybinds"), nativeBindings, .58f, true);
+		if (Hit(nativeBindings)) {
+			MobileKeyboardBindings.CancelCapture();
+			captureKeyboardBinding = false;
+			ShowFancy(IngameFancyUI.OpenKeybinds);
+			return;
+		}
 		DrawBindingCategory(sb, panel, BindingCategory.Basic, "BasicActions");
 		DrawBindingCategory(sb, panel, BindingCategory.Mod, "ModKeybinds");
 		DrawBindingCategory(sb, panel, BindingCategory.Keyboard, "FullKeyboard");
