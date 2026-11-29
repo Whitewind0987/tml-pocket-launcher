@@ -1581,11 +1581,29 @@ public partial class MobileMenuSystem : MobileSystem
 			BindingCategory.Keyboard => MobileKeyboardBindings.Names,
 			_ => Array.Empty<string>()
 		};
+		bool keyboardCategory = bindingCategory == BindingCategory.Keyboard;
+		int pageSize = keyboardCategory ? 21 : BindingsPerPage;
+		int gridTop = keyboardCategory ? 123 : 83;
+		if (keyboardCategory) {
+			Rectangle capture = PropertyAt(panel, 8, 82, 574, 34);
+			DrawEditorSurface(sb, capture, captureKeyboardBinding);
+			string captureLabel = captureKeyboardWaitForRelease ? T("ReleaseKeyboardKey")
+				: captureKeyboardBinding ? T("PressKeyboardKey") : T("CaptureKeyboardKey");
+			Label(sb, captureLabel, capture, .64f, true);
+			if (Hit(capture)) {
+				captureKeyboardBinding = true;
+				captureKeyboardWaitForRelease = Main.keyState.GetPressedKeys().Length > 0;
+			}
+			if (CapturePhysicalKeyboardBinding()) return;
+		}
+		else {
+			captureKeyboardBinding = captureKeyboardWaitForRelease = false;
+		}
 		int total = bindingCategory == BindingCategory.Basic ? BindingActions.Length : keys.Length;
-		int pages = Math.Max(1, (total + BindingsPerPage - 1) / BindingsPerPage);
+		int pages = Math.Max(1, (total + pageSize - 1) / pageSize);
 		bindingPage = Math.Clamp(bindingPage, 0, pages - 1);
-		int offset = bindingPage * BindingsPerPage;
-		int count = Math.Min(BindingsPerPage, total - offset);
+		int offset = bindingPage * pageSize;
+		int count = Math.Min(pageSize, total - offset);
 		if (bindingCategory == BindingCategory.Mod && count == 0) Label(sb, T("NoModKeybindsAreLoaded"), PropertyAt(panel, 10, 110, 570, 60), .75f, true);
 		MobileCustomControl selected = SelectedCustomControl();
 		bool radial = selectedRadialSlot >= 0;
