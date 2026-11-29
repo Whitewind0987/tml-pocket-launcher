@@ -31,3 +31,8 @@ csharp_indent_switch_labels = true
 ij_kotlin_code_style_defaults = KOTLIN_OFFICIAL
 ij_kotlin_allow_trailing_comma = true
 ij_kotlin_allow_trailing_comma_on_call_site = true
+
+[managed/MobileLauncher.Controls/**/*.cs]
+indent_style = tab
+indent_size = tab
+tab_width = 4
