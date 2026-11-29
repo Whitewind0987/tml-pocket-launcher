@@ -1616,7 +1616,7 @@ public partial class MobileMenuSystem : MobileSystem
 		for (int i = 0; i < count; i++) {
 			int column = i % 3;
 			int row = i / 3;
-			Rectangle option = PropertyAt(panel, 8 + column * 191, 83 + row * 40, 184, 36);
+			Rectangle option = PropertyAt(panel, 8 + column * 191, gridTop + row * 40, 184, 36);
 			MobileControlAction action = bindingCategory switch {
 				BindingCategory.Mod => MobileControlAction.ModKeybind,
 				BindingCategory.Keyboard => MobileControlAction.KeyboardKey,
