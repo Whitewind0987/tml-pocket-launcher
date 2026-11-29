@@ -31,9 +31,53 @@ internal static class MobileKeyboardBindings
 		=> new Hook(typeof(Keyboard).GetMethod(nameof(Keyboard.GetState), Type.EmptyTypes),
 			(Func<Func<KeyboardState>, KeyboardState>)ReadKeyboard);
 
+	private static Action<Keys> captureHandler;
+	private static readonly HashSet<Keys> capturePrevious = new();
+	private static readonly HashSet<Keys> capturedUntilRelease = new();
+
+	internal static void BeginCapture(Action<Keys> handler)
+	{
+		captureHandler = handler;
+		capturePrevious.Clear();
+		capturePrevious.UnionWith(physical.GetPressedKeys());
+		capturedUntilRelease.Clear();
+	}
+
+	internal static void CancelCapture()
+	{
+		captureHandler = null;
+		capturePrevious.Clear();
+		capturedUntilRelease.Clear();
+	}
+
+	private static bool IsModifier(Keys key) => key is Keys.LeftControl or Keys.RightControl
+		or Keys.LeftShift or Keys.RightShift or Keys.LeftAlt or Keys.RightAlt
+		or Keys.LeftWindows or Keys.RightWindows;
+
 	private static KeyboardState ReadKeyboard(Func<KeyboardState> original)
 	{
 		KeyboardState keyboard = original();
+		if (captureHandler != null) {
+			Keys[] current = keyboard.GetPressedKeys();
+			Keys[] pressed = current.Where(key => !capturePrevious.Contains(key)).ToArray();
+			capturePrevious.Clear();
+			capturePrevious.UnionWith(current);
+
+			Keys selected = pressed.FirstOrDefault(key => !IsModifier(key));
+			if (selected == Keys.None && pressed.Length > 0 && pressed.Any(key => key == Keys.Escape))
+				selected = Keys.Escape;
+			if (selected != Keys.None) {
+				Action<Keys> handler = captureHandler;
+				captureHandler = null;
+				capturedUntilRelease.UnionWith(current);
+				handler(selected);
+			}
+		}
+		if (capturedUntilRelease.Count > 0) {
+			Keys[] current = keyboard.GetPressedKeys();
+			capturedUntilRelease.RemoveWhere(key => !keyboard.IsKeyDown(key));
+			keyboard = new KeyboardState(current.Where(key => !capturedUntilRelease.Contains(key)).ToArray());
+		}
 		return backAsEscape && keyboard.IsKeyUp(Keys.Escape)
 			? Merge(keyboard, new[] { Keys.Escape }) : keyboard;
 	}
