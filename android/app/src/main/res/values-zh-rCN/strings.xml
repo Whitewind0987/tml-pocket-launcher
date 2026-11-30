@@ -30,6 +30,8 @@
     <string name="game_tools_tuck">收起到屏幕边缘</string>
     <string name="game_tools_restore">展开悬浮球</string>
     <string name="game_tools_keyboard">弹出键盘</string>
+    <string name="game_tools_touch_mouse_on">触屏模拟鼠标：开</string>
+    <string name="game_tools_touch_mouse_off">触屏模拟鼠标：关</string>
     <string name="game_tools_show_fps">显示帧率</string>
     <string name="game_tools_hide_fps">隐藏帧率</string>
     <string name="game_tools_share">分享诊断包</string>

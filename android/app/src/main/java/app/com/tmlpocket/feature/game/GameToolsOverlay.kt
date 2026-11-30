@@ -33,6 +33,8 @@ internal class GameToolsOverlay(private val activity: GameActivity) : FrameLayou
     private val fps = TextView(context)
     private val fpsButton: TextView
     private val shareButton: TextView
+    private val touchMouseButton: TextView
+    private var simulateMouse = preferences.getBoolean("simulateMouse", false)
     private var showFps = preferences.getBoolean("fps", false)
     private val refreshFps = object : Runnable {
         override fun run() {
@@ -42,6 +44,7 @@ internal class GameToolsOverlay(private val activity: GameActivity) : FrameLayou
     }
 
     init {
+        activity.setTouchMouseEnabled(simulateMouse)
         isFocusable = false
         visibility = GONE
         ball.apply {
@@ -71,6 +74,12 @@ internal class GameToolsOverlay(private val activity: GameActivity) : FrameLayou
         menu.visibility = GONE
         addView(menu, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT))
         addAction(R.string.game_tools_keyboard) { AndroidBridge.postKeyboardRequest() }
+        touchMouseButton = addAction(touchMouseLabel()) {
+            simulateMouse = !simulateMouse
+            preferences.edit().putBoolean("simulateMouse", simulateMouse).apply()
+            activity.setTouchMouseEnabled(simulateMouse)
+            touchMouseButton.text = strings.getString(touchMouseLabel())
+        }
         fpsButton = addAction(fpsActionLabel()) {
             showFps = !showFps
             preferences.edit().putBoolean("fps", showFps).apply()
@@ -145,6 +154,8 @@ internal class GameToolsOverlay(private val activity: GameActivity) : FrameLayou
     }
 
     private fun fpsActionLabel() = if (showFps) R.string.game_tools_hide_fps else R.string.game_tools_show_fps
+
+    private fun touchMouseLabel() = if (simulateMouse) R.string.game_tools_touch_mouse_on else R.string.game_tools_touch_mouse_off
 
     private fun updateFpsVisibility() {
         fpsButton.text = strings.getString(fpsActionLabel())

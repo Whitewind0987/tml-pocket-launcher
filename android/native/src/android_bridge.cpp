@@ -28,6 +28,7 @@ jclass g_bridge_class = nullptr;
 std::deque<QueuedAndroidEvent> g_queued_events;
 std::atomic_bool g_back_requested{false};
 std::atomic_bool g_keyboard_requested{false};
+std::atomic_bool g_touch_mouse_enabled{false};
 thread_local std::string g_last_event_text;
 thread_local std::string g_last_clipboard_text;
 
@@ -435,6 +436,15 @@ extern "C" int tml_pocket_bridge_poll_event(TmlPocketAndroidEvent* event) {
 
 extern "C" int tml_pocket_bridge_take_back() {
     return g_back_requested.exchange(false) ? 1 : 0;
+}
+
+extern "C" JNIEXPORT void JNICALL
+Java_app_com_tmlpocket_core_platform_NativeCoreClr_nativeSetTouchMouseEnabled(JNIEnv*, jclass, jboolean enabled) {
+    g_touch_mouse_enabled.store(enabled == JNI_TRUE);
+}
+
+extern "C" int tml_pocket_bridge_touch_mouse_enabled() {
+    return g_touch_mouse_enabled.load() ? 1 : 0;
 }
 
 extern "C" int tml_pocket_bridge_take_keyboard_request() {

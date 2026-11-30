@@ -53,5 +53,6 @@ int tml_pocket_bridge_begin_text_prompt(const char* title, int password, int req
 int tml_pocket_bridge_poll_event(TmlPocketAndroidEvent* event);
 int tml_pocket_bridge_take_back();
 int tml_pocket_bridge_take_keyboard_request();
+int tml_pocket_bridge_touch_mouse_enabled();
 
 }

@@ -233,6 +233,39 @@ public class SDLSurface extends SurfaceView implements SurfaceHolder.Callback,
         }
     }
 
+    private boolean touchMouseEnabled;
+    // Latch the route at DOWN so changing modes never splits a touch sequence.
+    private boolean convertGesture;
+    private int mouseFinger = -1;
+    private float mouseX, mouseY;
+
+    public void setTouchMouseEnabled(boolean enabled) {
+        if (touchMouseEnabled != enabled) releaseTouchMouse();
+        touchMouseEnabled = enabled;
+    }
+
+    public void releaseTouchMouse() {
+        if (mouseFinger < 0) return;
+        SDLActivity.onNativeMouseDirect(MotionEvent.BUTTON_PRIMARY, MotionEvent.ACTION_UP, mouseX, mouseY, false);
+        mouseFinger = -1;
+    }
+
+    private void onMouseFinger(MotionEvent event, int index, int action) {
+        int id = event.getPointerId(index);
+        if (action == MotionEvent.ACTION_DOWN) {
+            releaseTouchMouse();
+            mouseFinger = id;
+        }
+        if (id != mouseFinger) return;
+        mouseX = event.getX(index);
+        mouseY = event.getY(index);
+        if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_POINTER_UP || action == MotionEvent.ACTION_CANCEL) {
+            releaseTouchMouse();
+        } else if (action == MotionEvent.ACTION_DOWN || action == MotionEvent.ACTION_MOVE) {
+            SDLActivity.onNativeMouseDirect(MotionEvent.BUTTON_PRIMARY, action, mouseX, mouseY, false);
+        }
+    }
+
     // Touch events
     @Override
     public boolean onTouch(View v, MotionEvent event) {
@@ -244,6 +277,7 @@ public class SDLSurface extends SurfaceView implements SurfaceHolder.Callback,
         int i = 0;
         float x,y,p;
 
+        if (action == MotionEvent.ACTION_DOWN) convertGesture = touchMouseEnabled;
         if (action == MotionEvent.ACTION_POINTER_UP || action == MotionEvent.ACTION_POINTER_DOWN)
             i = event.getActionIndex();
 
@@ -277,6 +311,8 @@ public class SDLSurface extends SurfaceView implements SurfaceHolder.Callback,
                 int buttonState = (event.getButtonState() >> 4) | (1 << (toolType == MotionEvent.TOOL_TYPE_STYLUS ? 0 : 30));
 
                 SDLActivity.onNativePen(pointerId, buttonState, action, x, y, p);
+            } else if (convertGesture) {
+                onMouseFinger(event, i, action);
             } else { // MotionEvent.TOOL_TYPE_FINGER or MotionEvent.TOOL_TYPE_UNKNOWN
                 pointerId = event.getPointerId(i);
                 x = getNormalizedX(event.getX(i));

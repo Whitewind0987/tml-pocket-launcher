@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Runtime.InteropServices;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Input.Touch;
 using Terraria;
@@ -22,11 +23,17 @@ internal static class MobileTrackpad
     private static int fingerId = NoContact;
     private static bool active, moved, dragging, pressed;
     private static long startedAt, lastTapAt = -DoubleTapMilliseconds - 1;
+    private static bool usingSdlMouse;
+
+    [DllImport("main", EntryPoint = "tml_pocket_bridge_touch_mouse_enabled")]
+    private static extern int TouchMouseEnabled();
 
     // The in-game pointer mode must not capture title-screen taps. tML's main
     // menu is controlled directly by touchscreen input even while this setting
     // remains enabled for gameplay.
-    internal static bool Enabled => MobileJoystickConfig.Instance?.UseTouchpadPointer == true && !Main.gameMenu;
+    internal static bool Enabled => !usingSdlMouse
+        && MobileJoystickConfig.Instance?.UseTouchpadPointer == true
+        && !Main.gameMenu;
     internal static TouchCollection ControlContacts { get; private set; } = EmptyContacts;
     internal static IReadOnlyList<MobileTouchContact> PinchContacts => pinchContacts;
     internal static bool Clicked { get; private set; }
@@ -41,6 +48,21 @@ internal static class MobileTrackpad
 
     internal static (Vector2 Position, bool Pressed)? Sample()
     {
+        usingSdlMouse = TouchMouseEnabled() != 0;
+        AppContext.SetSwitch("MobileLauncher.SdlTouchMouseActive", usingSdlMouse);
+        if (usingSdlMouse) {
+            ClearGesture();
+            switchingContacts.Clear();
+            var buttons = SDL2.SDL.SDL_GetMouseState(out int x, out int y);
+            var window = SDL2.SDL.SDL_GetMouseFocus();
+            var position = new Vector2(x, y);
+            if (window != IntPtr.Zero) {
+                SDL2.SDL.SDL_GetWindowSize(window, out int width, out int height);
+                position *= Bounds / new Vector2(Math.Max(1, width), Math.Max(1, height));
+            }
+            return (position, Main.hasFocus && (buttons & SDL2.SDL.SDL_BUTTON_LMASK) != 0);
+        }
+
         if (!Enabled || !Main.hasFocus || MobileMenuSystem.UsesDirectEditorTouch) {
             ClearGesture();
             if (switchingContacts.Count > 0) {

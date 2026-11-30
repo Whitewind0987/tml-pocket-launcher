@@ -29,6 +29,8 @@
     <string name="game_tools_tuck">Tuck to screen edge</string>
     <string name="game_tools_restore">Show floating game tools</string>
     <string name="game_tools_keyboard">Open keyboard</string>
+    <string name="game_tools_touch_mouse_on">Touchscreen mouse: On</string>
+    <string name="game_tools_touch_mouse_off">Touchscreen mouse: Off</string>
     <string name="game_tools_show_fps">Show frame rate</string>
     <string name="game_tools_hide_fps">Hide frame rate</string>
     <string name="game_tools_fps_value">%1$d FPS</string>

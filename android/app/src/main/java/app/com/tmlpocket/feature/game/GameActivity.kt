@@ -19,6 +19,7 @@ import android.view.WindowManager
 import android.webkit.WebView
 import app.com.tmlpocket.R
 import app.com.tmlpocket.core.platform.AndroidBridge
+import app.com.tmlpocket.core.platform.NativeCoreClr
 import app.com.tmlpocket.core.runtime.GameRuntime
 import app.com.tmlpocket.feature.launcher.LauncherSettings
 import java.util.concurrent.CountDownLatch
@@ -128,6 +129,11 @@ class GameActivity : SDLActivity() {
     // SDL enables text events during window creation, before a game text field is focused.
     override fun shouldShowTextInput(): Boolean = AndroidBridge.isImeRequestedVisible() && !(::overlay.isInitialized && overlay.showingTextPrompt)
 
+    internal fun setTouchMouseEnabled(enabled: Boolean) {
+        mSurface.setTouchMouseEnabled(enabled)
+        NativeCoreClr.nativeSetTouchMouseEnabled(enabled)
+    }
+
     fun hideGameKeyboard() {
         sendCommand(COMMAND_TEXTEDIT_HIDE, null)
     }
@@ -197,6 +203,7 @@ class GameActivity : SDLActivity() {
     }
 
     override fun onPause() {
+        mSurface?.releaseTouchMouse()
         if (::overlay.isInitialized) overlay.onPause()
         if (bridgeAttached) AndroidBridge.postLifecycle(true)
         super.onPause()
@@ -210,6 +217,7 @@ class GameActivity : SDLActivity() {
     }
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {
+        if (!hasFocus) mSurface?.releaseTouchMouse()
         super.onWindowFocusChanged(hasFocus)
         if (startupVisible) Log.i(TAG, "Startup window focus=$hasFocus alpha=${window.attributes.alpha} flags=0x${window.attributes.flags.toString(16)}")
         if (hasFocus) {
