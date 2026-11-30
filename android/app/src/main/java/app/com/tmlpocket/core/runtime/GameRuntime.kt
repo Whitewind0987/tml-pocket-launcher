@@ -33,6 +33,7 @@ object GameRuntime {
         loadAndroidCryptoProvider(prepared.runtimeRoot)
         setEnvironment("DOTNET_ROOT", prepared.runtimeRoot)
         setEnvironment("DOTNET_ROOT_ARM64", prepared.runtimeRoot)
+        setEnvironment("MONOMOD_JitPath", File(prepared.runtimeRoot, AssetBootstrap.CLR_JIT_LIBRARY).absolutePath)
         setEnvironment("HOME", prepared.userDataDirectory)
         setEnvironment("XDG_DATA_HOME", prepared.userDataDirectory)
         setEnvironment("XDG_CONFIG_HOME", prepared.userDataDirectory)

@@ -982,11 +982,11 @@ internal static partial class MobileJoystickInput
 	private static void TogglePointerMode()
 	{
 		var config = MobileJoystickConfig.Instance;
-		bool wasTrackpad = config.ShowMouseCursor;
-		config.ShowMouseCursor = !wasTrackpad;
+		bool wasTrackpad = config.UseTouchpadPointer;
+		config.UseTouchpadPointer = !wasTrackpad;
 		try { config.SaveFromMobileMenu(); }
 		catch (Exception error) when (error is System.IO.IOException or UnauthorizedAccessException) {
-			config.ShowMouseCursor = wasTrackpad;
+			config.UseTouchpadPointer = wasTrackpad;
 			MobileControlsSession.Logger.Warn("Unable to save pointer mode", error);
 			ShowStatusText(MobileSettingsCatalog.Text("UnableToSaveSettings"));
 			return;

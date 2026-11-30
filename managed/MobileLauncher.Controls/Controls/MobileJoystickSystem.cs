@@ -87,7 +87,8 @@ public partial class MobileJoystickSystem : MobileSystem
 		orig(player);
 	}
 
-	private static bool HideNativeCursor => MobileJoystickConfig.Instance?.ShowMouseCursor != true;
+	private static bool NativeMouseActive => AppContext.TryGetSwitch("MobileLauncher.NativeMouseActive", out var active) && active;
+	private static bool HideNativeCursor => MobileJoystickConfig.Instance?.ShowMouseCursor != true || NativeMouseActive;
 	private static bool drawTitleCursor;
 	private static bool CanDrawNativeCursor => !HideNativeCursor && (!Main.gameMenu || drawTitleCursor);
 	private static void DrawNativeCursor(On_Main.orig_DrawCursor orig, Vector2 bonus, bool smart)
@@ -102,7 +103,7 @@ public partial class MobileJoystickSystem : MobileSystem
 		orig(main, time);
 		MobileKeyboardButton.Draw(Main.spriteBatch);
 		if (!Main.gameMenu || HideNativeCursor || TextureAssets.Cursors[0]?.IsLoaded != true) return;
-		Vector2 cursor = MobileTrackpad.ScreenPosition;
+		Vector2 cursor = new(Main.mouseX, Main.mouseY);
 		int oldX = Main.mouseX, oldY = Main.mouseY;
 		Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp,
 			DepthStencilState.None, RasterizerState.CullCounterClockwise);

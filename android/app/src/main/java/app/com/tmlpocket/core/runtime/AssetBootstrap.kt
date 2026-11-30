@@ -25,6 +25,7 @@ object AssetBootstrap {
     private const val LAUNCHER_ASSET = "launcher"
     internal const val ANDROID_CRYPTO_LIBRARY =
         "shared/Microsoft.NETCore.App/10.0.4/libSystem.Security.Cryptography.Native.Android.so"
+    internal const val CLR_JIT_LIBRARY = "shared/Microsoft.NETCore.App/10.0.4/libclrjit.so"
     internal val cryptoLibraryMode = OsConstants.S_IRUSR or OsConstants.S_IXUSR
 
     @Synchronized
@@ -90,7 +91,8 @@ object AssetBootstrap {
         if (!root.isDirectory) return false
         val hostfxr = root.walkTopDown().firstOrNull { it.name == "libhostfxr.so" }
         val coreclr = root.walkTopDown().firstOrNull { it.name == "libcoreclr.so" }
-        return hostfxr?.isFile == true && coreclr?.isFile == true
+        val clrjit = File(root, CLR_JIT_LIBRARY)
+        return hostfxr?.isFile == true && coreclr?.isFile == true && clrjit.isFile
     }
 
     private fun launcherAssetsAreReady(root: File, manifest: JSONObject): Boolean {

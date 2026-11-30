@@ -23,7 +23,10 @@ internal static class MobileTrackpad
     private static bool active, moved, dragging, pressed;
     private static long startedAt, lastTapAt = -DoubleTapMilliseconds - 1;
 
-    internal static bool Enabled => MobileJoystickConfig.Instance?.ShowMouseCursor == true;
+    // The in-game pointer mode must not capture title-screen taps. tML's main
+    // menu is controlled directly by touchscreen input even while this setting
+    // remains enabled for gameplay.
+    internal static bool Enabled => MobileJoystickConfig.Instance?.UseTouchpadPointer == true && !Main.gameMenu;
     internal static TouchCollection ControlContacts { get; private set; } = EmptyContacts;
     internal static IReadOnlyList<MobileTouchContact> PinchContacts => pinchContacts;
     internal static bool Clicked { get; private set; }

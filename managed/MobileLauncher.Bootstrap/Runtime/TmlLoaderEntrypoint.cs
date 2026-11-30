@@ -3,6 +3,8 @@ using System.Runtime.InteropServices;
 using System.Runtime.Loader;
 using MobileLauncher.Bootstrap.Compatibility;
 using MobileLauncher.Bootstrap.Platform;
+using Mono.Cecil;
+using Mono.Cecil.Cil;
 using MonoMod.RuntimeDetour;
 using MonoMod.Utils;
 
@@ -38,6 +40,11 @@ public sealed class TmlLoaderEntrypoint
             var monoModPath = Path.Combine(AppContext.BaseDirectory, "MonoMod.Android");
             Environment.SetEnvironmentVariable("MONOMOD_PATH", monoModPath);
             using var dependencies = new GameAssemblyResolver(assemblyDirectory, monoModPath);
+            if (IsAndroidRuntime())
+            {
+                ConfigureMonoModJitPath();
+                PatchMonoModJitPathLookup(monoModPath);
+            }
             Assembly assembly = AssemblyLoadContext.Default.LoadFromAssemblyPath(Path.GetFullPath(assemblyPath));
             ApplyAndroidCompatibilityPatch(assembly);
             using var platformServices = AndroidPlatformServiceProxy.TryConfigure(assembly, androidBridge);
@@ -137,6 +144,72 @@ public sealed class TmlLoaderEntrypoint
             throw new PlatformNotSupportedException($"Cannot correct MonoMod architecture {detected} to {expected}.");
         field.SetValue(null, expected);
         Console.WriteLine($"[MobileLauncher.Bootstrap] Corrected MonoMod architecture {detected} to {expected}.");
+    }
+
+    private static void ConfigureMonoModJitPath()
+    {
+        var runtimeRoot = Environment.GetEnvironmentVariable("DOTNET_ROOT");
+        if (string.IsNullOrWhiteSpace(runtimeRoot))
+        {
+            throw new PlatformNotSupportedException("DOTNET_ROOT is not set; cannot locate the Android CoreCLR JIT.");
+        }
+
+        var frameworkRoot = Path.Combine(runtimeRoot, "shared", "Microsoft.NETCore.App");
+        string? mappedJitPath = null;
+        try
+        {
+            mappedJitPath = File.ReadLines("/proc/self/maps")
+                .Select(line => line.IndexOf('/') is var slash && slash >= 0 ? line[slash..].Trim() : null)
+                .Where(path => path is not null)
+                .Select(path => path!.EndsWith(" (deleted)", StringComparison.Ordinal)
+                    ? path[..^" (deleted)".Length]
+                    : path)
+                .FirstOrDefault(path => Path.GetFileName(path) == "libclrjit.so" && File.Exists(path));
+        }
+        catch (IOException)
+        {
+            // Fall back to the extracted runtime path if Android hides procfs mappings.
+        }
+
+        var jitPath = mappedJitPath ?? Directory.EnumerateFiles(frameworkRoot, "libclrjit.so", SearchOption.AllDirectories)
+            .Select(Path.GetFullPath)
+            .FirstOrDefault();
+        if (jitPath is null)
+        {
+            throw new PlatformNotSupportedException($"Could not find libclrjit.so under {frameworkRoot}.");
+        }
+
+        Environment.SetEnvironmentVariable("MONOMOD_JitPath", jitPath);
+        Console.WriteLine($"[MobileLauncher.Bootstrap] Set MonoMod JitPath to {jitPath} " +
+            $"(from process maps: {mappedJitPath is not null}).");
+    }
+
+    private static void PatchMonoModJitPathLookup(string monoModPath)
+    {
+        var corePath = Path.Combine(monoModPath, "MonoMod.Core.dll");
+        var patchedPath = corePath + ".patched";
+        using (var module = ModuleDefinition.ReadModule(corePath, new ReaderParameters { InMemory = true }))
+        {
+            var type = module.GetType("MonoMod.Core.Platforms.Runtimes.CoreBaseRuntime")
+                ?? throw new PlatformNotSupportedException("MonoMod CoreBaseRuntime was not found.");
+            var method = type.Methods.SingleOrDefault(candidate => candidate.Name == "GetClrJitPath" && candidate.Parameters.Count == 0)
+                ?? throw new PlatformNotSupportedException("MonoMod GetClrJitPath was not found.");
+            method.Body.Instructions.Clear();
+            method.Body.ExceptionHandlers.Clear();
+            method.Body.Variables.Clear();
+            method.Body.InitLocals = false;
+            method.Body.MaxStackSize = 1;
+            var environmentLookup = module.ImportReference(typeof(Environment).GetMethod(
+                nameof(Environment.GetEnvironmentVariable), new[] { typeof(string) })!);
+            var il = method.Body.GetILProcessor();
+            il.Append(Instruction.Create(OpCodes.Ldstr, "MONOMOD_JitPath"));
+            il.Append(Instruction.Create(OpCodes.Call, environmentLookup));
+            il.Append(Instruction.Create(OpCodes.Ret));
+            module.Write(patchedPath);
+        }
+
+        File.Move(patchedPath, corePath, overwrite: true);
+        Console.WriteLine("[MobileLauncher.Bootstrap] Patched MonoMod to use the configured Android JIT path.");
     }
 
     private static bool IsAndroidRuntime() => OperatingSystem.IsAndroid() ||

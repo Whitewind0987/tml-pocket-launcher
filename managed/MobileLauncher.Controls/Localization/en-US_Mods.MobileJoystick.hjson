@@ -796,7 +796,9 @@ UI: {
 	CalamityFlightBar: Calamity · Flight Time
 	ModdedEquipmentExtensionsAreUnavailable: Modded equipment extensions are unavailable
 	MouseTouchSimulation: Mouse touch simulation
-	ShowMouseCursor: Show mouse cursor (trackpad mode)
+	EnableMobileControls: Enable mobile controls
+	ShowMouseCursor: Show mouse cursor
+	UseTouchpadPointer: Touchpad pointer mode
 	TogglePointerMode: Switch between touch and mouse
 	DirectTouchMode: Touchscreen mode
 	TrackpadMode: Mouse mode

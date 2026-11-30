@@ -47,7 +47,7 @@ public class MobileTitleSystem : MobileSystem
 		bool fromTitle = Main.gameMenu && Main.menuMode == 0 && !MobileTitleSettingsSystem.Active;
 		orig(main, time);
 		if (UiTextureAssets.Available && fromTitle && Main.gameMenu && Main.menuMode == 11
-			&& MobileJoystickConfig.Instance?.EnableMobileControls == true && !PlayerInput.UsingGamepadUI)
+			&& !PlayerInput.UsingGamepadUI)
 			MobileTitleSettingsSystem.Open();
 		if (MobileTitleSettingsSystem.Active) MobileTitleSettingsSystem.DrawOverlay();
 	}

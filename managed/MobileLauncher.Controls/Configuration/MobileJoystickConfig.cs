@@ -51,7 +51,6 @@ public class MobileJoystickConfig
 		finally { if (File.Exists(temporary)) File.Delete(temporary); }
 	}
 
-	[JsonIgnore]
 	public bool EnableMobileControls { get; set; } = true;
 
 	[JsonIgnore]
@@ -70,6 +69,8 @@ public class MobileJoystickConfig
 			AppContext.SetSwitch("MobileLauncher.ShowMouseCursor", value);
 		}
 	}
+
+	public bool UseTouchpadPointer { get; set; } = false;
 
 	public bool EnablePinchZoom { get; set; } = true;
 
@@ -133,7 +134,7 @@ public class MobileJoystickConfig
 		CursorOpacity = Math.Clamp(CursorOpacity, .4f, 1f);
 		AimReticleSize = Math.Clamp(AimReticleSize, 12f, 80f);
 		AimCrosshairSize = Math.Clamp(AimCrosshairSize, 12f, 80f);
-		EnableMobileControls = true;
+		ShowMouseCursor = true;
 		UseMobileInventory = true;
 		UseMobileMinimap = true;
 		if (ControlScale > 1.8f) {

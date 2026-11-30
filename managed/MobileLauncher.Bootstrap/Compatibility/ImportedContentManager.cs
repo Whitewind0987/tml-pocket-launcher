@@ -22,6 +22,23 @@ internal static class ImportedContentManager
         var provider = previous.GetType().GetProperty("ServiceProvider", flags)!.GetValue(previous);
         var managerType = gameAssembly.GetType("Terraria.ModLoader.Engine.TMLContentManager", throwOnError: true)!;
         var localContent = Path.GetFullPath("Content");
+        var vanillaContent = Path.GetFullPath(contentDirectory);
+        string[] requiredFonts = ["Combat_Crit", "Combat_Text", "Death_Text", "Item_Stack", "Mouse_Text"];
+        var missingFonts = requiredFonts
+            .Select(name => Path.Combine(vanillaContent, "Fonts", name + ".xnb"))
+            .Where(path => !File.Exists(path) || new FileInfo(path).Length == 0)
+            .Select(path => Path.GetRelativePath(vanillaContent, path).Replace(Path.DirectorySeparatorChar, '/'))
+            .ToArray();
+        Console.WriteLine(
+            $"[ImportedContent] VanillaRoot={vanillaContent}; MissingFonts=[{string.Join(",", missingFonts)}]; " +
+            $"TmlRoot={localContent}; TmlImagesExists={Directory.Exists(Path.Combine(localContent, "Images"))}.");
+        if (missingFonts.Length > 0)
+        {
+            throw new FileNotFoundException(
+                $"Imported Terraria Content is incomplete; missing required font assets: {string.Join(", ", missingFonts)}.",
+                Path.Combine(vanillaContent, missingFonts[0].Replace('/', Path.DirectorySeparatorChar)));
+        }
+
         object? overrides = null;
         if (Directory.Exists(Path.Combine(localContent, "Images")))
         {
@@ -29,7 +46,7 @@ internal static class ImportedContentManager
         }
 
         var manager = Activator.CreateInstance(managerType, flags, null,
-            [provider, Path.GetFullPath(contentDirectory), overrides], null);
+            [provider, vanillaContent, overrides], null);
         contentProperty.SetValue(game, manager);
     }
 }

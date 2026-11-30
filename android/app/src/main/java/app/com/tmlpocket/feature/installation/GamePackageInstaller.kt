@@ -519,6 +519,7 @@ class GamePackageInstaller(private val filesDir: File) {
                             "Terraria ZIP must contain one Content directory with Images resources"
                         )
                 }
+            for (name in REQUIRED_TERRARIA_FONTS) requiredFile(content, name)
             val root = if (content == directory) directory else requireNotNull(content.parentFile)
             if (kind == PackageKind.MOBILE_TERRARIA) {
                 val report = readJson(requiredFile(root, "conversion-report.json"))
@@ -1092,5 +1093,12 @@ class GamePackageInstaller(private val filesDir: File) {
         private const val MAX_JSON_BYTES = 16L * 1024 * 1024
         private const val SPACE_RESERVE = 32L * 1024 * 1024
         private val WINDOWS_DEVICE = Regex("(?i)(CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])")
+        private val REQUIRED_TERRARIA_FONTS = listOf(
+            "Fonts/Combat_Crit.xnb",
+            "Fonts/Combat_Text.xnb",
+            "Fonts/Death_Text.xnb",
+            "Fonts/Item_Stack.xnb",
+            "Fonts/Mouse_Text.xnb",
+        )
     }
 }

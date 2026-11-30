@@ -796,7 +796,9 @@ UI: {
 	CalamityFlightBar: 灾厄 · 剩余飞行
 	ModdedEquipmentExtensionsAreUnavailable: 模组装备扩展暂不可用
 	MouseTouchSimulation: 鼠标模拟触摸
-	ShowMouseCursor: 显示鼠标光标（触控板模式）
+	EnableMobileControls: 启用手机版控制
+	ShowMouseCursor: 显示鼠标光标
+	UseTouchpadPointer: 触控板鼠标模式
 	TogglePointerMode: 切换触屏和鼠标
 	DirectTouchMode: 已切换到触屏模式
 	TrackpadMode: 已切换到鼠标模式

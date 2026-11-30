@@ -149,9 +149,11 @@ internal static class MobileSettingsCatalog
 			case 5:
 				Action("TouchControls", () => MobileMenuSystem.OpenTouchEditor());
 				Action("LauncherControlPacks", MobileMenuSystem.OpenLauncherControlPacks);
+				Toggle("EnableMobileControls", () => c.EnableMobileControls, v => c.EnableMobileControls = v, true);
 				Toggle("TouchInput", () => c.EnableTouchInput, v => c.EnableTouchInput = v, true);
 				Toggle("MouseTouchSimulation", () => c.EnableMouseFallback, v => c.EnableMouseFallback = v, true);
 				Toggle("ShowMouseCursor", () => c.ShowMouseCursor, v => c.ShowMouseCursor = v, true);
+				Toggle("UseTouchpadPointer", () => c.UseTouchpadPointer, v => c.UseTouchpadPointer = v, true);
 				Toggle("PinchZoom", () => c.EnablePinchZoom, v => c.EnablePinchZoom = v, true);
 				Choice("HotbarOrientation", () => new[] { Text("Vertical"), Text("Horizontal") },
 					() => (int)c.HotbarOrientation, v => c.HotbarOrientation = (MobileHotbarOrientation)v);
