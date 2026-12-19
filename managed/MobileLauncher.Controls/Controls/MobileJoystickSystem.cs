@@ -87,8 +87,7 @@ public partial class MobileJoystickSystem : MobileSystem
 		orig(player);
 	}
 
-	private static bool NativeMouseActive => AppContext.TryGetSwitch("MobileLauncher.NativeMouseActive", out var active) && active;
-	private static bool HideNativeCursor => MobileJoystickConfig.Instance?.ShowMouseCursor != true || NativeMouseActive;
+	private static bool HideNativeCursor => MobileJoystickConfig.Instance?.ShowMouseCursor != true;
 	private static bool drawTitleCursor;
 	private static bool CanDrawNativeCursor => !HideNativeCursor && (!Main.gameMenu || drawTitleCursor);
 	private static void DrawNativeCursor(On_Main.orig_DrawCursor orig, Vector2 bonus, bool smart)
