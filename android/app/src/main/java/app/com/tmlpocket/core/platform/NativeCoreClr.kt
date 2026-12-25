@@ -22,9 +22,6 @@ object NativeCoreClr {
     external fun nativeSetEnv(name: String, value: String): Int
 
     @JvmStatic
-    external fun nativeHideSystemMousePointer(): Boolean
-
-    @JvmStatic
     external fun nativeRequestControlEditor(editor: Int, waitForScene: Boolean): Boolean
 
     fun nativeEditorCommand(command: String): Boolean =

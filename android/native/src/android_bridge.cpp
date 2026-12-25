@@ -71,8 +71,6 @@ std::atomic<std::size_t> g_editor_command_count{0};
 std::atomic_bool g_inventory_open{false};
 std::atomic_bool g_back_requested{false};
 std::atomic_bool g_keyboard_requested{false};
-// Set by the saved in-game controls profile; read by Android on the UI thread.
-std::atomic_bool g_hide_system_mouse_pointer{true};
 // Requests made by the launcher survive the title and player/world selection screens.
 constexpr int title_editor = 4;
 std::atomic<int> g_editor_request{0};
@@ -955,15 +953,6 @@ extern "C" int tml_pocket_bridge_pick_inventory_png(unsigned char* buffer, int c
 
 extern "C" int tml_pocket_bridge_take_keyboard_request() {
     return g_keyboard_requested.exchange(false) ? 1 : 0;
-}
-
-extern "C" void tml_pocket_bridge_set_system_mouse_pointer_hidden(int hidden) {
-    g_hide_system_mouse_pointer.store(hidden != 0);
-}
-
-extern "C" JNIEXPORT jboolean JNICALL
-Java_app_com_tmlpocket_core_platform_NativeCoreClr_nativeHideSystemMousePointer(JNIEnv*, jclass) {
-    return g_hide_system_mouse_pointer.load() ? JNI_TRUE : JNI_FALSE;
 }
 
 extern "C" JNIEXPORT jboolean JNICALL

@@ -119,14 +119,6 @@ public class MobileJoystickConfig
 
 	public bool AutoHideControlsForKeyboardMouse { get; set; } = true;
 
-	public bool HideSystemMousePointer { get; set; } = true;
-
-	internal void SetHideSystemMousePointer(bool hide)
-	{
-		HideSystemMousePointer = hide;
-		MobileTouchInput.PublishSystemMousePointerPreference(hide);
-	}
-
 	public bool QuickStackToNearbyChests { get; set; } = true;
 
 	public bool JoystickUpJumps { get; set; } = true;
@@ -336,7 +328,6 @@ public class MobileJoystickConfig
 		RightStickOffsetY = Math.Clamp(RightStickOffsetY, -800f, 800f);
 
 		Instance = this;
-		MobileTouchInput.PublishSystemMousePointerPreference(HideSystemMousePointer);
 		InitialInterfaceLayout?.Validate();
 		if (InterfaceLayouts != null) {
 			foreach (string key in new List<string>(InterfaceLayouts.Keys)) {

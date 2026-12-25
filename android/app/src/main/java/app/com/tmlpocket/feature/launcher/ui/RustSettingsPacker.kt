@@ -15,6 +15,7 @@ import app.com.tmlpocket.feature.launcher.PE_TEXTURES_UNAVAILABLE
 import app.com.tmlpocket.feature.launcher.protocol.LauncherStateWriter
 import app.com.tmlpocket.feature.renderers.Fna3dVersion
 import app.com.tmlpocket.feature.settings.LauncherSettings
+import app.com.tmlpocket.feature.settings.hideSystemMousePointer
 import app.com.tmlpocket.feature.settings.launcherThemeMode
 import app.com.tmlpocket.feature.settings.launcherThemeStyle
 import java.text.DateFormat
@@ -70,6 +71,7 @@ internal object RustSettingsPacker {
         SearchHit("Appearance", "Game loading animation", "Custom loading animation (GIF / WebP / MP4)", "loading animation gif webp mp4"),
         SearchHit("Appearance", "Game loading background", "PNG / JPEG / GIF / WebP / MP4", "loading background wallpaper"),
         SearchHit("Controls", "Auto-hide touch controls (KBM)", "Auto-hide touch controls and use desktop hotbar with KBM", "kbm keyboard mouse auto hide hotbar"),
+        SearchHit("Controls", "Hide system mouse pointer", "Hide the Android pointer when using a physical mouse or trackpad in-game, keeping Terraria's own pointer. Applies on the next game launch.", "kbm mouse cursor pointer Android hide trackpad"),
         SearchHit("Controls", "Mod Hotkey Wheel", "4-way touch wheel for Rage, Adrenaline, Dash, etc.", "hotkey wheel calamity rage adrenaline dash"),
         SearchHit("Controls", "Game patches", "Built-in patches are updated with the launcher.", "patch perfconfig optimization suite", flag = "patches"),
         SearchHit("Storage", "Storage & Downloads", "Save backups, Wi-Fi-only downloads, and cache cleanup", "storage folder backup wifi cache downloads"),
@@ -1124,6 +1126,15 @@ internal object RustSettingsPacker {
                 ui.t("Control layout packs"),
                 ui.t("Controls and input"),
                 buttons = listOf(BtnOut(ui.t("Manage"), "nav:controls", style = 2)),
+            ),
+        )
+        val hidePointer = ui.preferences.hideSystemMousePointer
+        panel.blocks.add(
+            BlockOut.ToggleRow(
+                ui.t("Hide system mouse pointer"),
+                ui.t("Hide the Android pointer when using a physical mouse or trackpad in-game, keeping Terraria's own pointer. Applies on the next game launch."),
+                hidePointer,
+                action = "pref.bool:hideSystemMousePointer=${if (hidePointer) 0 else 1}",
             ),
         )
         for ((field, title, desc) in listOf(

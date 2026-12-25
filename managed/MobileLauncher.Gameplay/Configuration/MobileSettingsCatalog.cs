@@ -199,7 +199,6 @@ internal static class MobileSettingsCatalog
 				Toggle("PinchZoom", () => c.EnablePinchZoom, v => c.EnablePinchZoom = v, true);
 				Toggle("HideGameControls", () => c.HideGameControls, v => c.HideGameControls = v, true);
 				Toggle("AutoHideControlsForKeyboardMouse", () => c.AutoHideControlsForKeyboardMouse, v => c.AutoHideControlsForKeyboardMouse = v, true);
-				Toggle("HideSystemMousePointer", () => c.HideSystemMousePointer, c.SetHideSystemMousePointer, true);
 				ControlSizeSlider();
 				Slider("ControlOpacity", () => c.Opacity, v => c.Opacity = v, .35f, 1, true);
 				Slider("StickDeadzone", () => c.JoystickDeadzone, v => c.JoystickDeadzone = v, .05f, .55f, true);

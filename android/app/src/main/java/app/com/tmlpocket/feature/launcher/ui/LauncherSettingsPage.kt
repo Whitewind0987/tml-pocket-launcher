@@ -29,6 +29,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import app.com.tmlpocket.feature.settings.LauncherAppIcon
+import app.com.tmlpocket.feature.settings.hideSystemMousePointer
 import app.com.tmlpocket.feature.launcher.LoadingArtwork
 import app.com.tmlpocket.feature.launcher.SpritesheetAnalyzer
 import app.com.tmlpocket.feature.launcher.SpritesheetSpec
@@ -210,6 +211,12 @@ internal fun InputSettings(ui: LauncherUi) {
     SettingsPanel {
         SettingsHeading(ui.t("Touch & Input"))
         SettingsRow(ui, "MobileJoystick") { SettingsBadge(ui.t("Built-in Touch Controls")) }
+        SettingsRow(ui, "Hide system mouse pointer", "Hide the Android pointer when using a physical mouse or trackpad in-game, keeping Terraria's own pointer. Applies on the next game launch.") {
+            LauncherSwitch(
+                checked = ui.preferences.hideSystemMousePointer,
+                onCheckedChange = { ui.save("hideSystemMousePointer", it) },
+            )
+        }
         for ((field, title, description) in listOf(
             Triple("AutoHideControlsForKeyboardMouse", "Auto-hide touch controls (KBM)", "Automatically hide touch controls and switch to the desktop hotbar when using a physical keyboard or mouse. Tap the screen to restore touch."),
             Triple("ShowModHotkeyWheel", "Mod Hotkey Wheel", "Show a 4-way in-game touch wheel auto-populated with popular mod hotkeys (Rage, Adrenaline, Dash, Rod of Harmony)."),

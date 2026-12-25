@@ -28,10 +28,6 @@
         "Label": "Controles táctiles automáticos para teclado &amp; ratón",
         "Tooltip": "Ocultar automáticamente los controles táctiles virtuales y utilizar la interfaz de usuario del escritorio cuando un teclado físico o el ratón está activo. Pulse la pantalla para restaurar los controles táctiles."
       },
-      "HideSystemMousePointer": {
-        "Label": "Ocultar puntero del sistema",
-        "Tooltip": "Oculta el puntero de Android en el juego al usar un ratón físico o panel táctil. Se conserva el puntero de Terraria."
-      },
       "HotbarOrientation": {
         "Label": "Orientación en la barra caliente",
         "Tooltip": "Elija una barra de dos columnas verticales o horizontal de una sola hoja."
@@ -715,7 +711,6 @@
     "Hide": "Escóndete",
     "HideGameControls": "Ocultar los controles del juego",
     "AutoHideControlsForKeyboardMouse": "Controles táctiles automáticos (KBM)",
-    "HideSystemMousePointer": "Ocultar puntero del sistema",
     "High": "Alto",
     "HighlightNewItems": "Nuevos elementos",
     "Hold": "Espera.",

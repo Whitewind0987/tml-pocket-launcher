@@ -49,6 +49,7 @@ import androidx.compose.ui.graphics.toArgb
 import app.com.tmlpocket.feature.launcher.LoadingArtwork
 import app.com.tmlpocket.feature.launcher.LoadingMusicPlayer
 import app.com.tmlpocket.feature.settings.LauncherSettings
+import app.com.tmlpocket.feature.settings.hideSystemMousePointer
 import app.com.tmlpocket.feature.renderers.Fna3dVersion
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.CompletableFuture
@@ -203,6 +204,9 @@ abstract class GameHostActivity : Activity(), InputManager.InputDeviceListener {
     private var crashSession: String? = null
     @Volatile private var failed = false
     @Volatile private var userRequestedExit = false
+    private var hideSystemPointer = true
+    fun hideSystemMousePointer(): Boolean = hideSystemPointer
+
     @Volatile private var keepAspectRatio = false
     @Volatile private var decoupledWorldScaleActive = false
     @Volatile private var surfaceAspectWidth = 0
@@ -211,9 +215,6 @@ abstract class GameHostActivity : Activity(), InputManager.InputDeviceListener {
     private var documentSelection: CompletableFuture<Intent?>? = null
     private var activityResumed = false
     internal val gameToolsPreferences by lazy { getSharedPreferences("game-tools", Context.MODE_PRIVATE) }
-
-    // The in-game control settings publish this preference to the native bridge.
-    fun hideSystemMousePointer(): Boolean = NativeCoreClr.nativeHideSystemMousePointer()
 
     // UI-thread state. A managed Disable can be an acknowledgement of a user dismissal.
     private enum class GameIme { IDLE, REQUESTED, MANUAL, DISMISSED }
@@ -281,6 +282,7 @@ abstract class GameHostActivity : Activity(), InputManager.InputDeviceListener {
         gameSurface.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ -> updateGameWindowVisibility() }
         val launcherSettings = LauncherSettings(this)
         val preferences = launcherSettings.read()
+        hideSystemPointer = preferences.hideSystemMousePointer
         keepAspectRatio = preferences.optBoolean("keepAspectRatio", false)
         decoupledWorldScaleActive = preferences.optBoolean("decoupledWorldScale", false)
         GameSurfacePolicy.resolveAspectTarget(preferences)?.let { (w, h) ->

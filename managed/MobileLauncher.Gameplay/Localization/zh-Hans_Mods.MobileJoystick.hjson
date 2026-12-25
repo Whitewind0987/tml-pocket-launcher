@@ -34,11 +34,6 @@ Configs: {
 			Tooltip: 使用物理键盘或鼠标时自动隐藏虚拟触控并切换桌面界面，点击屏幕即可恢复触控。
 		}
 
-		HideSystemMousePointer: {
-			Label: 隐藏系统鼠标指针
-			Tooltip: 使用外接鼠标或触控板时隐藏游戏画面上的 Android 系统指针，保留泰拉瑞亚原版指针。
-		}
-
 		HotbarOrientation: {
 			Label: 快捷栏方向
 			Tooltip: 选择竖向两列或横向一列快捷栏。
@@ -831,7 +826,6 @@ UI: {
 	Hide: 隐藏
 	HideGameControls: 隐藏游戏控制
 	AutoHideControlsForKeyboardMouse: 键鼠自动隐藏触控
-	HideSystemMousePointer: 隐藏系统鼠标指针
 	High: 高
 	HighlightNewItems: 突出新物品
 	Hold: 按住

@@ -28,10 +28,6 @@
         "Label": "Esconder automaticamente os controles de toque para o teclado e mouse",
         "Tooltip": "Ocultar automaticamente os controles de toque virtual e usar interface de desktop quando um teclado físico ou mouse estiver ativo. Toque na tela para restaurar os controles de toque."
       },
-      "HideSystemMousePointer": {
-        "Label": "Ocultar ponteiro do sistema",
-        "Tooltip": "Oculta o ponteiro do Android no jogo ao usar um mouse físico ou touchpad. Mantém o ponteiro do Terraria."
-      },
       "HotbarOrientation": {
         "Label": "Orientação da barra quente",
         "Tooltip": "Escolha uma barra de duas colunas vertical ou horizontal."
@@ -715,7 +711,6 @@
     "Hide": "Ocultar",
     "HideGameControls": "Ocultar os controles do jogo",
     "AutoHideControlsForKeyboardMouse": "Auto- ocultar controles de toque (KBM)",
-    "HideSystemMousePointer": "Ocultar ponteiro do sistema",
     "High": "Alta",
     "HighlightNewItems": "Realçar novos itens",
     "Hold": "Esperar",
