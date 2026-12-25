@@ -382,11 +382,11 @@ public class SDLSurface extends SurfaceView implements SurfaceHolder.Callback,
         }
     }
 
-    // Prevent android internal NullPointerException (https://github.com/libsdl-org/SDL/issues/13306)
+    // Terraria draws its own cursor over the game surface. Keep Android's pointer hidden here.
     @Override
     public PointerIcon onResolvePointerIcon(MotionEvent event, int pointerIndex) {
         try {
-            return super.onResolvePointerIcon(event, pointerIndex);
+            return PointerIcon.getSystemIcon(getContext(), PointerIcon.TYPE_NULL);
         } catch (NullPointerException e) {
             return null;
         }
