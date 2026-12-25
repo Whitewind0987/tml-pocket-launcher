@@ -36,6 +36,7 @@
     <string name="game_tools">游戏工具</string>
     <string name="game_tools_back_hint">手机返回键切换悬浮球显隐</string>
     <string name="game_tools_keyboard">弹出键盘</string>
+    <string name="game_tools_hide_system_mouse_pointer">隐藏系统鼠标指针</string>
     <string name="game_tools_edit_controls">编辑当前页面</string>
     <string name="game_tools_edit_inventory">编辑背包界面</string>
     <string name="game_tools_edit_hud">编辑游戏 HUD</string>

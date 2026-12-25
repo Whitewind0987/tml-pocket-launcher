@@ -38,6 +38,7 @@
     <string name="game_tools">Ferramentas do jogo</string>
     <string name="game_tools_back_hint">Pressione Voltar para mostrar ou ocultar o botão flutuante</string>
     <string name="game_tools_keyboard">Abrir teclado</string>
+    <string name="game_tools_hide_system_mouse_pointer">Ocultar ponteiro do mouse do sistema</string>
     <string name="game_tools_edit_controls">Editar página atual</string>
     <string name="game_tools_edit_inventory">Editar a interface do inventário</string>
     <string name="game_tools_edit_hud">Editar o HUD do jogo</string>

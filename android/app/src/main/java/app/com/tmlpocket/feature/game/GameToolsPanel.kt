@@ -14,6 +14,7 @@ import android.widget.Button
 import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.Switch
 import android.widget.TextView
 import app.com.tmlpocket.R
 import kotlin.math.roundToInt
@@ -23,6 +24,8 @@ internal class GameToolsPanel(
     context: Context,
     onClose: () -> Unit,
     onAction: (Action) -> Unit,
+    hideSystemPointer: Boolean,
+    onHideSystemPointerChanged: (Boolean) -> Unit,
 ) : LinearLayout(context) {
     enum class Action(internal val label: Int, internal val icon: Int) {
         CONTROLS(R.string.game_tools_edit_controls, R.drawable.game_tools_controls),
@@ -83,6 +86,17 @@ internal class GameToolsPanel(
                 if (rowIndex != 0) topMargin = dp(4)
             })
         }
+
+        addView(Switch(context).apply {
+            setText(R.string.game_tools_hide_system_mouse_pointer)
+            textSize = 12f
+            setTextColor(textColor)
+            setPadding(dp(3), dp(2), dp(3), dp(2))
+            minimumHeight = dp(40)
+            isChecked = hideSystemPointer
+            showText = false
+            setOnCheckedChangeListener { _, checked -> onHideSystemPointerChanged(checked) }
+        }, LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { topMargin = dp(4) })
 
         addView(View(context).apply { setBackgroundColor(tileStrokeColor) },
             LayoutParams(MATCH_PARENT, dp(0.6f).coerceAtLeast(1)).apply { topMargin = dp(6) })
@@ -155,7 +169,7 @@ internal class GameToolsPanel(
         // and tighter landscape bounds from the host still take precedence.
         val fontScale = resources.configuration.fontScale.coerceAtLeast(1f)
         val width = View.resolveSize(dp(288), widthMeasureSpec)
-        val height = View.resolveSize(dp(196 + (fontScale - 1) * 56), heightMeasureSpec)
+        val height = View.resolveSize(dp(240 + (fontScale - 1) * 72), heightMeasureSpec)
         super.onMeasure(
             MeasureSpec.makeMeasureSpec(width, MeasureSpec.EXACTLY),
             MeasureSpec.makeMeasureSpec(height, MeasureSpec.EXACTLY),

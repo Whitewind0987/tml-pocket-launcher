@@ -382,11 +382,21 @@ public class SDLSurface extends SurfaceView implements SurfaceHolder.Callback,
         }
     }
 
-    // Terraria draws its own cursor over the game surface. Keep Android's pointer hidden here.
+    public static boolean shouldHideSystemPointer(boolean enabled, int source, int tool) {
+        return enabled && isMouseSource(source, tool);
+    }
+
+    // Terraria draws its own pointer. Only suppress the Android pointer for a
+    // physical mouse or trackpad, and only when the player has enabled the option.
     @Override
     public PointerIcon onResolvePointerIcon(MotionEvent event, int pointerIndex) {
         try {
-            return PointerIcon.getSystemIcon(getContext(), PointerIcon.TYPE_NULL);
+            if (pointerIndex >= 0 && pointerIndex < event.getPointerCount()
+                    && shouldHideSystemPointer(((SDLActivity)getContext()).hideSystemMousePointer(),
+                        event.getSource(), event.getToolType(pointerIndex))) {
+                return PointerIcon.getSystemIcon(getContext(), PointerIcon.TYPE_NULL);
+            }
+            return super.onResolvePointerIcon(event, pointerIndex);
         } catch (NullPointerException e) {
             return null;
         }

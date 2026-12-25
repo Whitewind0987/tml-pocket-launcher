@@ -212,6 +212,15 @@ abstract class GameHostActivity : Activity(), InputManager.InputDeviceListener {
     private var activityResumed = false
     internal val gameToolsPreferences by lazy { getSharedPreferences("game-tools", Context.MODE_PRIVATE) }
 
+    // Read by SDLSurface when Android resolves the pointer icon. Default to
+    // hiding the duplicate pointer for external mice; remember an explicit opt-out.
+    fun hideSystemMousePointer(): Boolean =
+        gameToolsPreferences.getBoolean("hideSystemMousePointer", true)
+
+    internal fun setHideSystemMousePointer(hide: Boolean) {
+        gameToolsPreferences.edit().putBoolean("hideSystemMousePointer", hide).apply()
+    }
+
     // UI-thread state. A managed Disable can be an acknowledgement of a user dismissal.
     private enum class GameIme { IDLE, REQUESTED, MANUAL, DISMISSED }
     private var gameIme = GameIme.IDLE

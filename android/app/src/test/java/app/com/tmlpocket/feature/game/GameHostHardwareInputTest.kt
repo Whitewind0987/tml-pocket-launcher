@@ -24,6 +24,21 @@ class GameHostHardwareInputTest {
         assertFalse(SDLSurface.isMouseSource(InputDevice.SOURCE_STYLUS, MotionEvent.TOOL_TYPE_ERASER))
     }
 
+    @Test fun systemPointerHidingIsOptOutAndLimitedToRealMouseSources() {
+        for (source in listOf(InputDevice.SOURCE_MOUSE, InputDevice.SOURCE_MOUSE_RELATIVE,
+            InputDevice.SOURCE_MOUSE or InputDevice.SOURCE_TOUCHSCREEN)) {
+            for (tool in listOf(MotionEvent.TOOL_TYPE_MOUSE, MotionEvent.TOOL_TYPE_UNKNOWN, MotionEvent.TOOL_TYPE_FINGER)) {
+                assertTrue(SDLSurface.shouldHideSystemPointer(true, source, tool))
+                assertFalse(SDLSurface.shouldHideSystemPointer(false, source, tool))
+            }
+        }
+        assertTrue(SDLSurface.shouldHideSystemPointer(true, InputDevice.SOURCE_TOUCHSCREEN, MotionEvent.TOOL_TYPE_MOUSE))
+        assertFalse(SDLSurface.shouldHideSystemPointer(true, InputDevice.SOURCE_TOUCHSCREEN, MotionEvent.TOOL_TYPE_FINGER))
+        assertFalse(SDLSurface.shouldHideSystemPointer(true, InputDevice.SOURCE_TOUCHSCREEN, MotionEvent.TOOL_TYPE_UNKNOWN))
+        assertFalse(SDLSurface.shouldHideSystemPointer(true, InputDevice.SOURCE_MOUSE, MotionEvent.TOOL_TYPE_STYLUS))
+        assertFalse(SDLSurface.shouldHideSystemPointer(true, InputDevice.SOURCE_STYLUS, MotionEvent.TOOL_TYPE_ERASER))
+    }
+
     @Test fun keyboardActivityAndRemovalPreserveMouseEdges() {
         val keys = mutableListOf<Boolean>()
         var resets = 0

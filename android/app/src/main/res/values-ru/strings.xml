@@ -38,6 +38,7 @@
     <string name="game_tools">Игровые инструменты</string>
     <string name="game_tools_back_hint">Кнопка «Назад» показывает и скрывает плавающую кнопку</string>
     <string name="game_tools_keyboard">Открыть клавиатуру</string>
+    <string name="game_tools_hide_system_mouse_pointer">Скрыть системный указатель мыши</string>
     <string name="game_tools_edit_controls">Изменить текущий экран</string>
     <string name="game_tools_edit_inventory">Изменить интерфейс инвентаря</string>
     <string name="game_tools_edit_hud">Изменить игровой интерфейс</string>
