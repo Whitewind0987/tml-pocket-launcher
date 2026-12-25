@@ -23,6 +23,7 @@ import android.view.KeyEvent
 import android.view.InputDevice
 import android.content.res.Configuration
 import android.view.MotionEvent
+import android.view.PointerIcon
 import android.view.View
 import android.view.ViewGroup
 import android.view.WindowInsets
@@ -282,7 +283,11 @@ abstract class GameHostActivity : Activity(), InputManager.InputDeviceListener {
         gameSurface.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ -> updateGameWindowVisibility() }
         val launcherSettings = LauncherSettings(this)
         val preferences = launcherSettings.read()
-        hideSystemPointer = preferences.hideSystemMousePointer
+        hideSystemPointer = intent.getBooleanExtra(EXTRA_HIDE_SYSTEM_MOUSE_POINTER, preferences.hideSystemMousePointer)
+        if (hideSystemPointer) {
+            // The window also resolves the pointer over overlays and outside the SDL surface.
+            window.decorView.pointerIcon = PointerIcon.getSystemIcon(this, PointerIcon.TYPE_NULL)
+        }
         keepAspectRatio = preferences.optBoolean("keepAspectRatio", false)
         decoupledWorldScaleActive = preferences.optBoolean("decoupledWorldScale", false)
         GameSurfacePolicy.resolveAspectTarget(preferences)?.let { (w, h) ->
@@ -1370,6 +1375,7 @@ abstract class GameHostActivity : Activity(), InputManager.InputDeviceListener {
         private const val MOUSE_DISCONNECTED = -2
         private const val CONTROL_PROPERTIES = 16042
         private const val SELECT_DOCUMENT = 16043
+        internal const val EXTRA_HIDE_SYSTEM_MOUSE_POINTER = "hideSystemMousePointer"
         internal const val EDITOR_REJOIN = "app.com.tmlpocket.REJOIN_LAYOUT_EDITOR"
         const val RESULT_FIRST_FRAME = 1
         const val RESULT_FADE_MUSIC = 2

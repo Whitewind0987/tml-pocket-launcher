@@ -382,19 +382,24 @@ public class SDLSurface extends SurfaceView implements SurfaceHolder.Callback,
         }
     }
 
-    public static boolean shouldHideSystemPointer(boolean enabled, int source, int tool) {
-        return enabled && isMouseSource(source, tool);
+    public static Integer resolveGamePointerType(boolean hide, int tool) {
+        if (tool == MotionEvent.TOOL_TYPE_STYLUS || tool == MotionEvent.TOOL_TYPE_ERASER) {
+            return null;
+        }
+        return hide ? PointerIcon.TYPE_NULL : PointerIcon.TYPE_ARROW;
     }
 
-    // Terraria draws its own pointer. Only suppress the Android pointer for a
-    // physical mouse or trackpad, and only when the player has enabled the option.
+    // Terraria requests a transparent SDL cursor. Resolve the Android mouse icon
+    // from the launcher preference even when SDL supplies an invisible icon.
     @Override
     public PointerIcon onResolvePointerIcon(MotionEvent event, int pointerIndex) {
         try {
-            if (pointerIndex >= 0 && pointerIndex < event.getPointerCount()
-                    && shouldHideSystemPointer(((SDLActivity)getContext()).hideSystemMousePointer(),
-                        event.getSource(), event.getToolType(pointerIndex))) {
-                return PointerIcon.getSystemIcon(getContext(), PointerIcon.TYPE_NULL);
+            if (pointerIndex >= 0 && pointerIndex < event.getPointerCount()) {
+                Integer type = resolveGamePointerType(((SDLActivity)getContext()).hideSystemMousePointer(),
+                    event.getToolType(pointerIndex));
+                if (type != null) {
+                    return PointerIcon.getSystemIcon(getContext(), type);
+                }
             }
             return super.onResolvePointerIcon(event, pointerIndex);
         } catch (NullPointerException e) {
