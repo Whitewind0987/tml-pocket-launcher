@@ -38,7 +38,6 @@
     <string name="game_tools">Herramientas del juego</string>
     <string name="game_tools_back_hint">Pulsa Atrás para mostrar u ocultar el botón flotante</string>
     <string name="game_tools_keyboard">Abrir teclado</string>
-    <string name="game_tools_hide_system_mouse_pointer">Ocultar puntero del ratón del sistema</string>
     <string name="game_tools_edit_controls">Editar página actual</string>
     <string name="game_tools_edit_inventory">Editar la interfaz del inventario</string>
     <string name="game_tools_edit_hud">Editar el HUD del juego</string>

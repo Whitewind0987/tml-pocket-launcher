@@ -36,7 +36,6 @@
     <string name="game_tools">Game tools</string>
     <string name="game_tools_back_hint">Press Back to show or hide the floating button</string>
     <string name="game_tools_keyboard">Open keyboard</string>
-    <string name="game_tools_hide_system_mouse_pointer">Hide system mouse pointer</string>
     <string name="game_tools_edit_controls">Edit current page</string>
     <string name="game_tools_edit_inventory">Edit inventory UI</string>
     <string name="game_tools_edit_hud">Edit gameplay HUD</string>

@@ -25,10 +25,7 @@ internal class GameToolsOverlay(private val activity: GameHostActivity) : FrameL
     private var vertical = preferences.getFloat("y", .25f).coerceIn(0f, 1f)
     private var sharing = false
     private val control = ImageButton(context)
-    private val panel = GameToolsPanel(
-        strings, { closeMenu() }, ::runAction,
-        activity.hideSystemMousePointer(), activity::setHideSystemMousePointer,
-    )
+    private val panel = GameToolsPanel(strings, { closeMenu() }, ::runAction)
     private val openPanel get() = panel.takeIf { it.visibility == VISIBLE }
     private val pointer = Path()
     private val pointerPaint = Paint(Paint.ANTI_ALIAS_FLAG)

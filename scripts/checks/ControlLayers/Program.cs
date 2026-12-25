@@ -17,6 +17,10 @@ foreach (var locale in new[] { "en-US", "zh-Hans", "ru-RU", "es-ES", "pt-BR" })
 {
     var label = MobileControlsText.Format(locale, "Touch");
     Check(!string.IsNullOrWhiteSpace(label) && MobileControlsText.IsTouchName(label), $"Recognize the {locale} touch binding");
+    var pointerLabel = MobileControlsText.Format(locale, "HideSystemMousePointer");
+    Check(!string.IsNullOrWhiteSpace(pointerLabel) && pointerLabel != "HideSystemMousePointer"
+        && (locale == "en-US" || pointerLabel != MobileControlsText.Format("en-US", "HideSystemMousePointer")),
+        $"Localize the system pointer setting in {locale}");
     var message = MobileControlsText.Format(locale, "TextureMissingFile", "sample.png");
     Check(message.Contains("sample.png") && (locale == "en-US" || message != MobileControlsText.Format("en-US", "TextureMissingFile", "sample.png")),
         $"Format texture diagnostics in {locale}");
@@ -43,6 +47,10 @@ var savedProfile = JObject.FromObject(oldProfile);
 Check(new[] { "EnableTouchInput", "EnableMouseFallback", "ShowMouseCursor" }.All(key => !savedProfile.ContainsKey(key)),
     "Retired input switches must not round-trip as extension data");
 Check(!oldProfile.EnablePinchZoom && oldProfile.ActiveLayoutPackId == "custom", "Keep unrelated settings and launcher fields");
+Check(oldProfile.HideSystemMousePointer, "Older profiles default to hiding the extra system pointer");
+var optOut = JsonConvert.DeserializeObject<MobileJoystickConfig>("""{"HideSystemMousePointer":false}""");
+Check(!JsonConvert.DeserializeObject<MobileJoystickConfig>(JsonConvert.SerializeObject(optOut)).HideSystemMousePointer,
+    "Persist an explicit system pointer opt-out");
 var actions = JsonConvert.DeserializeObject<MobileControlAction[]>("""[35,36,"TogglePointerMode",37,"ShowKeyboard",48]""");
 Check(actions.SequenceEqual(new[] { MobileControlAction.MapAlphaCycle, MobileControlAction.Unbound, MobileControlAction.Unbound,
     MobileControlAction.PerformanceDisplay, MobileControlAction.ShowKeyboard, MobileControlAction.EditCurrentPage }),

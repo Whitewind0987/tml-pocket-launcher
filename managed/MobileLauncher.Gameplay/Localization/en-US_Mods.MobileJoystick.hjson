@@ -34,6 +34,11 @@ Configs: {
 			Tooltip: Automatically hide virtual touch controls and use desktop UI when a physical keyboard or mouse is active. Tap the screen to restore touch controls.
 		}
 
+		HideSystemMousePointer: {
+			Label: Hide system mouse pointer
+			Tooltip: Hide the Android pointer over the game when using a physical mouse or trackpad. Terraria's own pointer remains visible.
+		}
+
 		HotbarOrientation: {
 			Label: Hotbar orientation
 			Tooltip: Choose a vertical two-column or horizontal one-row hotbar.
@@ -825,6 +830,7 @@ UI: {
 	Hide: Hide
 	HideGameControls: Hide game controls
 	AutoHideControlsForKeyboardMouse: Auto-hide touch controls (KBM)
+	HideSystemMousePointer: Hide system mouse pointer
 	High: High
 	HighlightNewItems: Highlight new items
 	Hold: Hold

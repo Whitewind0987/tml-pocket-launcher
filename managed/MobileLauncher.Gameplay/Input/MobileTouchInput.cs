@@ -29,6 +29,20 @@ internal static class MobileTouchInput
     private static extern void ClearContacts();
     [DllImport("main", EntryPoint = "tml_pocket_stop_sdl_contacts")]
     private static extern void StopContacts();
+    [DllImport("main", EntryPoint = "tml_pocket_bridge_set_system_mouse_pointer_hidden")]
+    private static extern void SetSystemMousePointerHidden(int hidden);
+
+    internal static void PublishSystemMousePointerPreference(bool hidden)
+    {
+        if (Main.dedServ || !OperatingSystem.IsAndroid()
+            && string.IsNullOrEmpty(Environment.GetEnvironmentVariable("ANDROID_ROOT"))) return;
+        try {
+            SetSystemMousePointerHidden(hidden ? 1 : 0);
+        }
+        catch (Exception error) when (error is DllNotFoundException or EntryPointNotFoundException) {
+            MobileControlsSession.Logger.Warn("System mouse pointer preference is unavailable in this launcher", error);
+        }
+    }
 
     private static readonly Sample[] samples = new Sample[32];
     private static readonly List<MobileTouchContact> contacts = new(8);
