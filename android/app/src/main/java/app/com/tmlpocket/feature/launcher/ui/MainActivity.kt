@@ -79,6 +79,7 @@ import app.com.tmlpocket.feature.launcher.actions.handleWorkshopAction
 import app.com.tmlpocket.feature.mods.ModRepository.Companion.strings
 import app.com.tmlpocket.feature.releases.LauncherRelease
 import app.com.tmlpocket.feature.settings.LauncherSettings
+import app.com.tmlpocket.feature.settings.hideSystemMousePointer
 import app.com.tmlpocket.feature.stores.GogLoginActivity
 import dev.tmod.studio.StudioActivity
 import java.io.File
@@ -2005,6 +2006,7 @@ class MainActivity : ComponentActivity() {
                                 .putExtra("fna3dVersion", plan.getString("fna3dVersion"))
                                 .putExtra("backgroundModLoading", plan.optBoolean("backgroundModLoading"))
                                 .putExtra("launchProgress", launchProgressReceiver())
+                                .putExtra(GameHostActivity.EXTRA_HIDE_SYSTEM_MOUSE_POINTER, ui.preferences.hideSystemMousePointer)
                                 .putExtra("crashSession", crashSession)
                                 .putExtra("layoutEditor", editor?.code ?: 0)
                                 .putExtra("instance", plan.getString("instance"))

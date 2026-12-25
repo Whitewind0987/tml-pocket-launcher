@@ -3,9 +3,11 @@ package app.com.tmlpocket.feature.game
 import android.view.InputDevice
 import android.view.KeyEvent
 import android.view.MotionEvent
+import android.view.PointerIcon
 import org.libsdl.app.SDLSurface
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -22,6 +24,17 @@ class GameHostHardwareInputTest {
         assertFalse(SDLSurface.isMouseSource(InputDevice.SOURCE_TOUCHSCREEN, MotionEvent.TOOL_TYPE_UNKNOWN))
         assertFalse(SDLSurface.isMouseSource(InputDevice.SOURCE_MOUSE, MotionEvent.TOOL_TYPE_STYLUS))
         assertFalse(SDLSurface.isMouseSource(InputDevice.SOURCE_STYLUS, MotionEvent.TOOL_TYPE_ERASER))
+    }
+
+    @Test fun systemPointerPreferenceChoosesAnExplicitIconForMouseAndTrackpad() {
+        for (tool in listOf(MotionEvent.TOOL_TYPE_MOUSE, MotionEvent.TOOL_TYPE_UNKNOWN, MotionEvent.TOOL_TYPE_FINGER)) {
+            assertEquals(PointerIcon.TYPE_NULL, SDLSurface.resolveGamePointerType(true, tool))
+            assertEquals(PointerIcon.TYPE_ARROW, SDLSurface.resolveGamePointerType(false, tool))
+        }
+        for (tool in listOf(MotionEvent.TOOL_TYPE_STYLUS, MotionEvent.TOOL_TYPE_ERASER)) {
+            assertNull(SDLSurface.resolveGamePointerType(true, tool))
+            assertNull(SDLSurface.resolveGamePointerType(false, tool))
+        }
     }
 
     @Test fun keyboardActivityAndRemovalPreserveMouseEdges() {

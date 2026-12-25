@@ -382,10 +382,25 @@ public class SDLSurface extends SurfaceView implements SurfaceHolder.Callback,
         }
     }
 
-    // Prevent android internal NullPointerException (https://github.com/libsdl-org/SDL/issues/13306)
+    public static Integer resolveGamePointerType(boolean hide, int tool) {
+        if (tool == MotionEvent.TOOL_TYPE_STYLUS || tool == MotionEvent.TOOL_TYPE_ERASER) {
+            return null;
+        }
+        return hide ? PointerIcon.TYPE_NULL : PointerIcon.TYPE_ARROW;
+    }
+
+    // Terraria requests a transparent SDL cursor. Resolve the Android mouse icon
+    // from the launcher preference even when SDL supplies an invisible icon.
     @Override
     public PointerIcon onResolvePointerIcon(MotionEvent event, int pointerIndex) {
         try {
+            if (pointerIndex >= 0 && pointerIndex < event.getPointerCount()) {
+                Integer type = resolveGamePointerType(((SDLActivity)getContext()).hideSystemMousePointer(),
+                    event.getToolType(pointerIndex));
+                if (type != null) {
+                    return PointerIcon.getSystemIcon(getContext(), type);
+                }
+            }
             return super.onResolvePointerIcon(event, pointerIndex);
         } catch (NullPointerException e) {
             return null;

@@ -107,6 +107,19 @@ class LauncherStringsLocaleTest {
     }
 
     @Test
+    fun systemPointerSettingIsLocalized() {
+        val strings = LauncherCatalog(catalog)
+        for (source in listOf(
+            "Hide system mouse pointer",
+            "Hide the Android pointer when using a physical mouse or trackpad in-game, keeping Terraria's own pointer. Applies on the next game launch.",
+        )) {
+            for (locale in listOf("zh", "ru", "es", "pt")) {
+                assertTrue(locale, strings.translate(locale, source) != source)
+            }
+        }
+    }
+
+    @Test
     fun performanceSettingsHaveTranslationsInAllSupportedLocales() {
         val root = catalog
         val keys = root.getJSONArray("k")

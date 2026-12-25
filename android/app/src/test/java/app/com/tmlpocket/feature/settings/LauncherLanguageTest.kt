@@ -6,6 +6,14 @@ import org.junit.Test
 
 class LauncherLanguageTest {
     @Test
+    fun systemPointerHidingDefaultsOnAndPreservesAnExplicitOptOut() {
+        assertEquals(true, JSONObject().hideSystemMousePointer)
+        assertEquals(true, JSONObject().put("hideSystemMousePointer", true).hideSystemMousePointer)
+        val preferences = JSONObject().put("hideSystemMousePointer", false)
+        assertEquals(false, JSONObject(preferences.toString()).hideSystemMousePointer)
+    }
+
+    @Test
     fun systemLocaleIsTheDefault() {
         val prefs = JSONObject()
         assertEquals("system", prefs.launcherLanguage)

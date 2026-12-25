@@ -34,6 +34,9 @@ internal fun resolveLauncherThemeMode(mode: String?): String = when (mode) {
 internal val JSONObject.launcherThemeMode: String
     get() = resolveLauncherThemeMode(optString("theme"))
 
+internal val JSONObject.hideSystemMousePointer: Boolean
+    get() = optBoolean("hideSystemMousePointer", true)
+
 private val launcherLanguages = setOf("system", "zh-CN", "en", "ru", "es", "pt")
 
 internal val JSONObject.launcherLanguage: String
@@ -189,6 +192,7 @@ class LauncherSettings(private val context: Context) {
                 "launcherIntro",
                 "glassEffects",
                 "touchEnabled",
+                "hideSystemMousePointer",
                 "wifiOnly",
                 "highRefreshRate",
                 "vulkanDiagnostics",
